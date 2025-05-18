@@ -1,0 +1,2 @@
+#!/bin/bash
+ls -at --indicator-style=slash |grep -v '^\.'| paste -sd,
