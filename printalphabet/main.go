@@ -7,4 +7,4 @@ func main() {
 		z01.printRune(ch)
 	}
 	z01.printRune('\n')
-}	
+}
