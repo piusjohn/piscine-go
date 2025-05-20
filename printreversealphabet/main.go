@@ -1,10 +1,14 @@
 package main
 
-import "github.com/01-edu/z0l"
+import "github.com/01-edu/z01"
 
 func main() {
-	for r := 'z'; r >= 'a'; r--{
-		z0l.printRune(r)
-	}	
-	zol.prinRune('\n')
+	// loop through the ASCII values of 'a' to 'z'
+	for r := 'z'; r-- {
+		// print each character using z01.printRune
+		z01.printRune(r)
+	}
+	
+	// otionally add a newline after printing all characters
+	z01.printRune('\n')
 }
