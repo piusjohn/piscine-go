@@ -1,4 +1,4 @@
-package piscine
+package main
 
 func Swap(a *int, b *int) {
 	temp := *a
