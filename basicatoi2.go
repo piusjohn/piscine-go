@@ -1,15 +1,18 @@
-package main
+package piscine
 
-import "fmt"
+import (
+	"unicode"
+)
 
-func atoi(s string) int {
-    var result int
-    for i := 0; i < len(s); i++ {
-        result = result*10 + int(s[i]-'0')
-    }
-    return result
-}
-
-func main() {
-    fmt.Println(atoi("12345"))
+func BasicAtoi2(s string) int {
+	result := 0
+	for i := 0; i < len(s); i++ {
+		// Check if the character is a digit
+		if !unicode.IsDigit(rune(s[i])) {
+			return 0
+		}
+		// Convert the digit to integer and accumulate it
+		result = result*10 + int(s[i]-'0')
+	}
+	return result
 }
