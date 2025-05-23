@@ -1,11 +1,18 @@
-package main
+package piscine
 
-import (
-	"fmt"
-	"your_module_name/piscine" // replace with your actual module path
-)
+func IterativeFactorial(nb int) int {
+	if nb < 0 {
+		return 0 // factorial not defined for negative numbers
+	}
 
-func main() {
-	arg := 4
-	fmt.Println(piscine.IterativeFactorial(arg))
+	result := 1
+	for i := 1; i <= nb; i++ {
+		// Check for overflow: if result * i < result, overflow occurred
+		if result > 1<<31-1/i { // Rough overflow check for 32-bit int max
+			return 0
+		}
+		result *= i
+	}
+
+	return result
 }
