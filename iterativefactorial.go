@@ -1,3 +1,4 @@
+// piscine/iterativefactorial.go
 package piscine
 
 func IterativeFactorial(nb int) int {
