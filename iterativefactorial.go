@@ -1,15 +1,13 @@
-func IterativeFactorial(nb int) int64 {
-	if nb < 0 {
+package piscine
+
+func IterativeFactorial(nb int) int {
+	if nb < 0 || nb > 12 {
 		return 0
 	}
 
-	result := int64(1)
+	result := 1
 	for i := 1; i <= nb; i++ {
-		// Check for overflow
-		if result > (1<<63-1)/int64(i) {
-			return 0
-		}
-		result *= int64(i)
+		result *= i
 	}
 	return result
 }
