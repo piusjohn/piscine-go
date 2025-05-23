@@ -1,39 +1,49 @@
 package piscine
 
+import "github.com/01-edu/z01"
+
 func EightQueens() {
-	// Initialize an array to store queen positions (index represents column, value represents row)
-	var queens [8]int
-	solve(queens[:], 0)
+	var positions [8]int
+	solve(0, &positions)
 }
 
-func solve(queens []int, col int) {
-	// Base case: if we've placed queens in all columns, print the solution
+// solve tries to place a queen in the given column recursively
+func solve(col int, positions *[8]int) {
 	if col == 8 {
-		for i := 0; i < 8; i++ {
-			print(queens[i] + 1) // Convert from 0-based to 1-based index
-		}
-		println()
+		printSolution(positions)
 		return
 	}
-
-	// Try placing queen in each row of the current column
-	for row := 0; row < 8; row++ {
-		if isSafe(queens, col, row) {
-			queens[col] = row    // Place the queen
-			solve(queens, col+1) // Recurse to next column
-		}
-	}
+	tryRow(1, col, positions)
 }
 
-func isSafe(queens []int, col, row int) bool {
-	// Check if placing a queen at (col, row) is safe
+// tryRow tries each row (from current row to 8) for the current column recursively
+func tryRow(row, col int, positions *[8]int) {
+	if row > 8 {
+		return
+	}
+	if isValid(row, col, positions) {
+		positions[col] = row
+		solve(col+1, positions)
+	}
+	tryRow(row+1, col, positions)
+}
+
+// isValid checks if placing a queen at (row, col) conflicts with any previously placed queens
+func isValid(row, col int, positions *[8]int) bool {
 	for c := 0; c < col; c++ {
-		// Check if queens are in the same row or on the same diagonal
-		if queens[c] == row ||
-			queens[c]-row == c-col ||
-			queens[c]-row == col-c {
+		r := positions[c]
+		// Same row or same diagonal check
+		if r == row || r-c == row-col || r+c == row+col {
 			return false
 		}
 	}
 	return true
+}
+
+// printSolution prints one valid solution line using z01.PrintRune
+func printSolution(positions *[8]int) {
+	for i := 0; i < 8; i++ {
+		z01.PrintRune(rune(positions[i] + '0'))
+	}
+	z01.PrintRune('\n')
 }
