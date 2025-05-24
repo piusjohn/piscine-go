@@ -2,7 +2,6 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-// PrintNbrBase prints an integer using the given base string.
 func PrintNbrBase(nbr int, base string) {
 	if !isValidBase(base) {
 		printStr("NV")
@@ -15,15 +14,19 @@ func PrintNbrBase(nbr int, base string) {
 		return
 	}
 
+	var num uint
 	if nbr < 0 {
 		z01.PrintRune('-')
-		nbr = -nbr
+		num = uint(-nbr) // careful: still unsafe!
+		// Fix for MinInt:
+		num = uint(^nbr + 1) // Two's complement
+	} else {
+		num = uint(nbr)
 	}
 
-	printInBase(nbr, base, baseLen)
+	printInBase(num, base, baseLen)
 }
 
-// isValidBase checks if a base is valid: at least 2 unique characters, no '+' or '-'.
 func isValidBase(base string) bool {
 	if len(base) < 2 {
 		return false
@@ -41,17 +44,15 @@ func isValidBase(base string) bool {
 	return true
 }
 
-// printStr prints a string using z01.PrintRune
 func printStr(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
 	}
 }
 
-// printInBase prints a number in a given base using recursion
-func printInBase(n int, base string, baseLen int) {
-	if n >= baseLen {
-		printInBase(n/baseLen, base, baseLen)
+func printInBase(n uint, base string, baseLen int) {
+	if n >= uint(baseLen) {
+		printInBase(n/uint(baseLen), base, baseLen)
 	}
-	z01.PrintRune(rune(base[n%baseLen]))
+	z01.PrintRune(rune(base[n%uint(baseLen)]))
 }
