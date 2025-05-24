@@ -1,7 +1,5 @@
 package piscine
 
-package piscine
-
 func NRune(s string, n int) rune {
 	runes := []rune(s)
 	if n <= 0 || n > len(runes) {
