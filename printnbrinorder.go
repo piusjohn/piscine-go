@@ -8,20 +8,18 @@ func PrintNbrInOrder(n int) {
 		return
 	}
 
-	// Initialize a slice to count each digit (0-9)
-	count := make([]int, 10)
+	// Count digits occurrences (0 to 9)
+	digitCount := [10]int{}
 
-	// Handle the case where n is positive
-	num := n
-	for num > 0 {
-		digit := num % 10
-		count[digit]++
-		num /= 10
+	for n > 0 {
+		digit := n % 10
+		digitCount[digit]++
+		n /= 10
 	}
 
-	// Print the digits in ascending order
-	for digit := 0; digit < 10; digit++ {
-		for i := 0; i < count[digit]; i++ {
+	// Print digits in ascending order
+	for digit := 0; digit <= 9; digit++ {
+		for i := 0; i < digitCount[digit]; i++ {
 			fmt.Print(digit)
 		}
 	}
