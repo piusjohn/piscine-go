@@ -1,9 +1,6 @@
 package piscine
 
 func AtoiBase(s string, base string) int {
-	if !isValidBase(base) {
-		return 0
-	}
 
 	baseLen := len(base)
 	result := 0
@@ -25,10 +22,6 @@ func AtoiBase(s string, base string) int {
 	return result
 }
 
-func isValidBase(base string) bool {
-	if len(base) < 2 {
-		return false
-	}
 	for _, char := range base {
 		if char == '+' || char == '-' {
 			return false
