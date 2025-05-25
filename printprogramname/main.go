@@ -1,14 +1,23 @@
 package main
 
 import (
-	"fmt"
 	"os"
-	"path"
+
+	"github.com/01-edu/z01"
 )
 
 func main() {
-	// Get the program name from os.Args[0]
-	programPath := os.Args[0]
-	programName := path.Base(programPath)
-	fmt.Println(programName)
+	progPath := os.Args[0]
+
+	lastSlashIndex := 0
+	for i, ch := range progPath {
+		if ch == '/' {
+			lastSlashIndex = i + 1
+		}
+	}
+
+	for _, ch := range progPath[lastSlashIndex:] {
+		z01.PrintRune(ch)
+	}
+	z01.PrintRune('\n')
 }
