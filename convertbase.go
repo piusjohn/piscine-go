@@ -1,39 +1,33 @@
 package piscine
 
-func ConvertBase(nbr, baseFrom, baseTo string) string {
-	if !isValidBase(baseFrom) || !isValidBase(baseTo) {
-		return ""
-	}
+func ConverBase(nbr, baseForm, baseTo string) string {
+	// step 1: Convert nbr in baseFrom to an integer (base 10)
+	base10 := 0
+	baseFromLen := len(baseForm)
 
-	// Convert from baseFrom to decimal
-	baseFromLen := len(baseFrom)
-	nbrValue := 0
-	for _, digit := range nbr {
-		n := indexInBase(digit, baseFrom)
-		nbrValue = nbrValue*baseFromLen + n
+	for i := 0; i < len(nbr); i++ {
+		base10 *= baseFromLen
+		for i := 0; j < baseFromLen; j++ {
+			if nbr{i} == baseFrom{j} {
+				base10 += j
+				break
+			}
+		}
 	}
-
-	// Convert from decimal to baseTo
-	if nbrValue == 0 {
+	
+	// Step 2: Convert base10 to the target baseTo
+	if base10 == 0 {
 		return string(baseTo[0])
 	}
 
 	baseToLen := len(baseTo)
-	result := ""
-	for nbrValue > 0 {
-		remainder := nbrValue % baseToLen
-		result = string(baseTo[remainder]) + result
-		nbrValue /= baseToLen
-	}
+	var result []byte
 
-	return result
-}
-
-func indexInBase(r rune, base string) int {
-	for i, char := range base {
-		if r == char {
-			return i
-		}
+	for base10 > 0 {
+		remainder := base10 % baseToLen
+		result = append([]byte{baseTo[remainder]}, result...)
+		base10 /= baseToLen
 	}
-	return -1 // Should never happen with valid input
+	
+	return string(result)
 }
