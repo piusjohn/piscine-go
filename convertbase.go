@@ -16,3 +16,4 @@ func isValidBase(base string) bool {
 	}
 	return true
 }
+<newline here>
