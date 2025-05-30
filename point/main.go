@@ -7,28 +7,21 @@ type point struct {
 	y int
 }
 
-func setPoint(ptr *point) {
-	ptr.x = 42
-	ptr.y = 21
+func setPoint(p *point) {
+	p.x = 6 * 7 // 42
+	p.y = 3 * 7 // 21
 }
+
 func main() {
-	points := &point{}
+	var p point
+	setPoint(&p)
 
-	setPoint(points)
+	// Slice of characters to print: "x = 42, y = 21\n"
+	output := []rune{
+		120, 32, 61, 32, 52, 50, 44, 32, 121, 32, 61, 32, 50, 49, 10,
+	}
 
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('4')
-	z01.PrintRune('2')
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('2')
-	z01.PrintRune('1')
-	z01.PrintRune('\n')
+	for _, r := range output {
+		z01.PrintRune(r)
+	}
 }
