@@ -21,6 +21,7 @@ func main() {
 	}
 
 	op := os.Args[2]
+
 	result := new(big.Int)
 
 	switch op {
@@ -32,15 +33,26 @@ func main() {
 		result.Mul(a, b)
 	case "/":
 		if b.Sign() == 0 {
+			os.Stdout.Write([]byte("No division by 0\n"))
 			return
 		}
 		result.Div(a, b)
+	case "%":
+		if b.Sign() == 0 {
+			os.Stdout.Write([]byte("No modulo by 0\n"))
+			return
+		}
+		result.Mod(a, b)
 	default:
+		// invalid operator
 		return
 	}
 
-	if result.IsInt64() {
-		// Write output without fmt, convert string to []byte directly
-		os.Stdout.Write([]byte(result.String()))
+	// Check overflow - print nothing if result can't fit into int64
+	if !result.IsInt64() {
+		return
 	}
+
+	// print the result and a newline
+	os.Stdout.Write([]byte(result.String() + "\n"))
 }
