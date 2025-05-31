@@ -1,26 +1,65 @@
 package main
 
-import (
-	"fmt"
-	"os"
-	"strconv"
-)
+import "os"
+
+// Function to convert string to integer without strconv
+func atoi(s string) (int64, bool) {
+	var num int64
+	sign := int64(1)
+
+	if s == "" {
+		return 0, false
+	}
+
+	// Handle negative numbers
+	if s[0] == '-' {
+		sign = -1
+		s = s[1:]
+	}
+
+	// Convert characters to numbers
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return 0, false
+		}
+		num = num*10 + int64(r-'0')
+	}
+
+	return num * sign, true
+}
+
+// Function to print numbers without fmt
+func printInt(n int64) {
+	if n == 0 {
+		os.Stdout.Write([]byte("0\n"))
+		return
+	}
+
+	var digits []byte
+	if n < 0 {
+		os.Stdout.Write([]byte("-"))
+		n = -n
+	}
+
+	for n > 0 {
+		digits = append([]byte{byte(n%10 + '0')}, digits...)
+		n /= 10
+	}
+
+	digits = append(digits, '\n')
+	os.Stdout.Write(digits)
+}
 
 func main() {
-	// Validate arguments count
+	// Validate argument count
 	if len(os.Args) != 4 {
 		return
 	}
 
-	// Convert first value
-	a, err1 := strconv.ParseInt(os.Args[1], 10, 64)
-	if err1 != nil {
-		return
-	}
-
-	// Convert second value
-	b, err2 := strconv.ParseInt(os.Args[3], 10, 64)
-	if err2 != nil {
+	// Convert values
+	a, validA := atoi(os.Args[1])
+	b, validB := atoi(os.Args[3])
+	if !validA || !validB {
 		return
 	}
 
@@ -38,13 +77,13 @@ func main() {
 		result = a * b
 	case "/":
 		if b == 0 {
-			fmt.Println("No division by 0")
+			os.Stdout.Write([]byte("No division by 0\n"))
 			return
 		}
 		result = a / b
 	case "%":
 		if b == 0 {
-			fmt.Println("No modulo by 0")
+			os.Stdout.Write([]byte("No modulo by 0\n"))
 			return
 		}
 		result = a % b
@@ -52,11 +91,6 @@ func main() {
 		return
 	}
 
-	// Check for overflow
-	if result > 9223372036854775807 || result < -9223372036854775808 {
-		return
-	}
-
 	// Print result
-	fmt.Println(result)
+	printInt(result)
 }
