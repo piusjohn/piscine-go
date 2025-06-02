@@ -8,15 +8,12 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		if char != ' ' {
 			word += string(char)
 		} else {
-			if word != "" {
-				counts[word]++
-				word = ""
-			}
+			// We hit a space, record the word even if it's empty
+			counts[word]++
+			word = ""
 		}
 	}
-	// add the last word (if not empty)
-	if word != "" {
-		counts[word]++
-	}
+	// Add the last word
+	counts[word]++
 	return counts
 }
