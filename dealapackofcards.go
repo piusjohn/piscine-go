@@ -1,16 +1,28 @@
 package piscine
 
-import "fmt"
+import "github.com/01-edu/z01"
 
-func DealAPackOfCards(deck []int) {
-	for i := 0; i < 4; i++ {
-		fmt.Printf("Player %d: ", i+1)
-		for j := 0; j < 3; j++ {
-			fmt.Print(deck[i*3+j])
-			if j < 2 {
-				fmt.Print(", ")
-			}
-		}
-		fmt.Println()
+func printStr(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+}
+
+func printInt(n int) {
+	if n == 0 {
+		z01.PrintRune('0')
+		return
+	}
+	if n < 0 {
+		z01.PrintRune('-')
+		n = -n
+	}
+	var digits []int
+	for n > 0 {
+		digits = append(digits, n%10)
+		n /= 10
+	}
+	for i := len(digits) - 1; i >= 0; i-- {
+		z01.PrintRune(rune(digits[i]) + '0')
 	}
 }
