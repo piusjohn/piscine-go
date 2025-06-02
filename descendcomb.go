@@ -1,14 +1,10 @@
 package piscine
 
-import "os"
+import "github.com/01-edu/z01"
 
-func PrintRune(r rune) {
-	os.Stdout.Write([]byte(string(r)))
-}
-
-func PrintTwoDigit(n int) {
-	PrintRune(rune(n/10 + '0'))
-	PrintRune(rune(n%10 + '0'))
+func printTwoDigit(n int) {
+	z01.PrintRune(rune(n/10 + '0'))
+	z01.PrintRune(rune(n%10 + '0'))
 }
 
 func DescendComb() {
@@ -16,12 +12,12 @@ func DescendComb() {
 	for i := 99; i >= 0; i-- {
 		for j := i - 1; j >= 0; j-- {
 			if !first {
-				PrintRune(',')
-				PrintRune(' ')
+				z01.PrintRune(',')
+				z01.PrintRune(' ')
 			}
-			PrintTwoDigit(i)
-			PrintRune(' ')
-			PrintTwoDigit(j)
+			printTwoDigit(i)
+			z01.PrintRune(' ')
+			printTwoDigit(j)
 			first = false
 		}
 	}
