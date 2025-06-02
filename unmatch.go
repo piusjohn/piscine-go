@@ -1,9 +1,19 @@
 package piscine
 
 func Unmatch(a []int) int {
-	result := 0
+	counts := make(map[int]int)
+
+	// Count occurrences of each number
 	for _, num := range a {
-		result ^= num
+		counts[num]++
 	}
-	return result
+
+	// Find the number that appears an odd number of times
+	for _, num := range a {
+		if counts[num]%2 != 0 {
+			return num
+		}
+	}
+
+	return -1
 }
