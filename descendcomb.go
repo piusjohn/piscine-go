@@ -1,24 +1,14 @@
 package piscine
 
-import "github.com/01-edu/z01"
+import "fmt"
 
 func DescendComb() {
-	for first := 99; first >= 0; first-- {
-		for second := first - 1; second >= 0; second-- {
-			// Print first number
-			z01.PrintRune(rune(first/10 + '0'))
-			z01.PrintRune(rune(first%10 + '0'))
-			z01.PrintRune(' ')
-			// Print second number
-			z01.PrintRune(rune(second/10 + '0'))
-			z01.PrintRune(rune(second%10 + '0'))
-
-			// Print comma and space unless it's the last pair (01 00)
-			if first != 1 || second != 0 {
-				z01.PrintRune(',')
-				z01.PrintRune(' ')
+	for i := 99; i >= 0; i-- {
+		for j := i - 1; j >= 0; j-- {
+			fmt.Printf("%02d %02d", i, j)
+			if i != 1 || j != 0 {
+				fmt.Print(", ")
 			}
 		}
 	}
-	z01.PrintRune('\n')
 }
