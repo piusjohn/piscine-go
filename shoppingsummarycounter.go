@@ -1,14 +1,22 @@
 package piscine
 
-import "strings"
-
 func ShoppingSummaryCounter(str string) map[string]int {
 	counts := make(map[string]int)
-	items := strings.Split(str, " ")
-
-	for _, item := range items {
-		counts[item]++
+	word := ""
+	for i := 0; i < len(str); i++ {
+		char := str[i]
+		if char != ' ' {
+			word += string(char)
+		} else {
+			if word != "" {
+				counts[word]++
+				word = ""
+			}
+		}
 	}
-
+	// add the last word (if not empty)
+	if word != "" {
+		counts[word]++
+	}
 	return counts
 }
