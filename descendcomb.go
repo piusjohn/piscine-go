@@ -1,14 +1,28 @@
 package piscine
 
-import "fmt"
+import "os"
+
+func PrintRune(r rune) {
+	os.Stdout.Write([]byte(string(r)))
+}
+
+func PrintTwoDigit(n int) {
+	PrintRune(rune(n/10 + '0'))
+	PrintRune(rune(n%10 + '0'))
+}
 
 func DescendComb() {
+	first := true
 	for i := 99; i >= 0; i-- {
 		for j := i - 1; j >= 0; j-- {
-			fmt.Printf("%02d %02d", i, j)
-			if i != 1 || j != 0 {
-				fmt.Print(", ")
+			if !first {
+				PrintRune(',')
+				PrintRune(' ')
 			}
+			PrintTwoDigit(i)
+			PrintRune(' ')
+			PrintTwoDigit(j)
+			first = false
 		}
 	}
 }
