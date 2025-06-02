@@ -2,27 +2,41 @@ package piscine
 
 import "github.com/01-edu/z01"
 
-func printStr(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
+func DealAPackOfCards(deck []int) {
+	for i := 0; i < 4; i++ {
+		// Print "Player "
+		z01.PrintRune('P')
+		z01.PrintRune('l')
+		z01.PrintRune('a')
+		z01.PrintRune('y')
+		z01.PrintRune('e')
+		z01.PrintRune('r')
+		z01.PrintRune(' ')
+		// Print player number (i + 1)
+		printDigit(i + 1)
+		z01.PrintRune(':')
+		z01.PrintRune(' ')
+		// Print 3 cards
+		for j := 0; j < 3; j++ {
+			card := deck[i*3+j]
+			printDigit(card)
+			if j < 2 {
+				z01.PrintRune(',')
+				z01.PrintRune(' ')
+			}
+		}
+		z01.PrintRune('\n')
 	}
 }
 
-func printInt(n int) {
+func printDigit(n int) {
 	if n == 0 {
 		z01.PrintRune('0')
 		return
 	}
-	if n < 0 {
-		z01.PrintRune('-')
-		n = -n
+
+	if n >= 10 {
+		z01.PrintRune('0' + rune(n/10))
 	}
-	var digits []int
-	for n > 0 {
-		digits = append(digits, n%10)
-		n /= 10
-	}
-	for i := len(digits) - 1; i >= 0; i-- {
-		z01.PrintRune(rune(digits[i]) + '0')
-	}
+	z01.PrintRune('0' + rune(n%10))
 }
