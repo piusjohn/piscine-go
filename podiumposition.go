@@ -1,7 +1,5 @@
 package piscine
 
-import "fmt"
-
 func PodiumPosition(podium [][]string) [][]string {
 	// Check if the input slice has exactly 4 elements
 	if len(podium) != 4 {
