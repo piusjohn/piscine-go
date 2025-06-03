@@ -1,7 +1,5 @@
 package piscine
 
-import "piscine/z01"
-
 // Door struct definition
 type Door struct {
 	state string
@@ -13,35 +11,29 @@ const (
 	CLOSE = "close"
 )
 
-// PrintStr function to print strings
-func PrintStr(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
-	}
-}
-
 // OpenDoor function to set the door state to OPEN
 func OpenDoor(ptrDoor *Door) {
 	ptrDoor.state = OPEN
-	PrintStr("Door Opening...\n")
+	// Printing directly using a simplified format
+	println("Door Opening...")
 }
 
 // CloseDoor function to set the door state to CLOSE
 func CloseDoor(ptrDoor *Door) bool {
-	PrintStr("Door Closing...\n")
+	println("Door Closing...")
 	ptrDoor.state = CLOSE
 	return true
 }
 
 // IsDoorOpen function to check if the door is OPEN
 func IsDoorOpen(ptrDoor *Door) bool {
-	PrintStr("Is the Door opened ?\n")
+	println("Is the Door opened ?")
 	return ptrDoor.state == OPEN
 }
 
 // IsDoorClose function to check if the door is CLOSE
 func IsDoorClose(ptrDoor *Door) bool {
-	PrintStr("Is the Door closed ?\n")
+	println("Is the Door closed ?")
 	return ptrDoor.state == CLOSE
 }
 
