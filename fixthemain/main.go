@@ -1,52 +1,61 @@
-package piscine
+package main
 
-// Door struct definition
-type Door struct {
-	state string
-}
+import "github.com/01-edu/z01"
 
-// Constants for door states
+// Define DoorState constants
 const (
-	OPEN  = "open"
-	CLOSE = "close"
+	CLOSE = iota
+	OPEN
 )
 
-// OpenDoor function to set the door state to OPEN
-func OpenDoor(ptrDoor *Door) {
-	ptrDoor.state = OPEN
-	// Printing directly using a simplified format
-	println("Door Opening...")
+// Define the Door struct
+type Door struct {
+	state int
 }
 
-// CloseDoor function to set the door state to CLOSE
+// PrintStr prints a string followed by a newline
+func PrintStr(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
+}
+
+// OpenDoor sets the door's state to OPEN and prints a message
+func OpenDoor(ptrDoor *Door) bool {
+	PrintStr("Door Opening...")
+	ptrDoor.state = OPEN
+	return true
+}
+
+// CloseDoor sets the door's state to CLOSE and prints a message
 func CloseDoor(ptrDoor *Door) bool {
-	println("Door Closing...")
+	PrintStr("Door Closing...")
 	ptrDoor.state = CLOSE
 	return true
 }
 
-// IsDoorOpen function to check if the door is OPEN
-func IsDoorOpen(ptrDoor *Door) bool {
-	println("Is the Door opened ?")
-	return ptrDoor.state == OPEN
+// IsDoorOpen checks if the door is open and prints a message
+func IsDoorOpen(door Door) bool {
+	PrintStr("is the Door opened ?")
+	return door.state == OPEN
 }
 
-// IsDoorClose function to check if the door is CLOSE
+// IsDoorClose checks if the door is closed and prints a message
 func IsDoorClose(ptrDoor *Door) bool {
-	println("Is the Door closed ?")
+	PrintStr("is the Door closed ?")
 	return ptrDoor.state == CLOSE
 }
 
+// main controls the door logic
 func main() {
-	// Create a door object
 	door := &Door{}
 
-	// Open the door and check the state
 	OpenDoor(door)
 	if IsDoorClose(door) {
 		OpenDoor(door)
 	}
-	if IsDoorOpen(door) {
+	if IsDoorOpen(*door) {
 		CloseDoor(door)
 	}
 	if door.state == OPEN {
