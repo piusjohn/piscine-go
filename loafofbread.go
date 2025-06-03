@@ -1,38 +1,25 @@
 package piscine
 
-import "github.com/01-edu/z01"
-
 func LoafOfBread(str string) string {
-	// If the string is less than 5 characters, return an error message
+	myStr := ""
+	if str == "" {
+		return "\n"
+	}
 	if len(str) < 5 {
-		return "Invalid Output\n"
+		return "invalid Output\n"
 	}
-
-	var result string
-	count := 0
-
-	// Iterate through the string
-	for _, r := range str {
-		// Ignore spaces
-		if r == ' ' {
-			continue
-		}
-
-		// Append characters to result until reaching 5 characters
-		if count < 5 {
-			result += string(r)
-			count++
-		} else {
-			// Reset count to skip the next character
-			count = 0
+	f := 0
+	for _, c := range str {
+		if c != ' ' && f != 5 {
+			myStr += string(c)
+			f++
+		} else if f == 5 {
+			myStr += " "
+			f = 0
 		}
 	}
-
-	// Print the result using PrintRune
-	for _, r := range result {
-		z01.PrintRune(r)
+	if len(myStr) > 0 && myStr[len(myStr)-1] == ' ' {
+		myStr = myStr[:len(myStr)-1]
 	}
-	z01.PrintRune('\n')
-
-	return ""
+	return myStr + "\n"
 }
