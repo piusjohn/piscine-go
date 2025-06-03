@@ -1,3 +1,4 @@
+
 package piscine
 
 // Max returns the maximum value in a slice of integers.
