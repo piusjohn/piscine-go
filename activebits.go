@@ -2,12 +2,16 @@ package piscine
 
 func ActiveBits(n int) int {
 	count := 0
-	// Iterate through each bit of the number
+
+	// Iterate through bits of n
 	for n > 0 {
-		if n & 1 == 1 {
+		// If the least significant bit is 1, increment count
+		if n%2 == 1 {
 			count++
 		}
-		n >>= 1 // Right shift the number by 1
+		// Right shift n by 1 (equivalent to dividing by 2)
+		n = n / 2
 	}
+
 	return count
 }
