@@ -1,7 +1,8 @@
 package piscine
 
-func Add2_node(node *NodeL) {
-	if val, ok := node.Data.(int); ok {
-		node.Data = val + 2
+func ListForEach(l *NodeL, f func(*NodeL)) {
+	for l != nil {
+		f(l)
+		l = l.Next
 	}
 }
