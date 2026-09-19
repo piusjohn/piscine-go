@@ -6,7 +6,7 @@ type point struct {
 	x int
 	y int
 }
-
+//function
 func setPoint(p *point) {
 	p.x = 6 * 7 // 42
 	p.y = 3 * 7 // 21
